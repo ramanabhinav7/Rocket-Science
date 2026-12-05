@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B1B3F">
+  <title>Voice check · Sahayak</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="voices-page">
+    <h1>Voice check</h1>
+    <p>Open this page on the demo phone before recording. Each language should show a phone voice. If one says "no phone voice", Sahayak will use the cloud voice instead, or you can install the voice in Android Settings, Text-to-speech, Google, Install voice data.</p>
+
+    <div class="v-tests" id="tests"></div>
+
+    <table class="v-table">
+      <thead><tr><th>Language</th><th>Voice</th><th>Where</th></tr></thead>
+      <tbody id="voiceRows"><tr><td colspan="3">Loading voices…</td></tr></tbody>
+    </table>
+  </main>
+
+  <script type="module">
+    import { waitForVoices, pickVoice, normLang, speak, unlockSpeech, SPEECH_LANG } from '/speak.js';
+
+    const SAMPLES = {
+      en: { name: 'English', text: 'Hello, I am Sahayak. How can I help you at the ATM?' },
+      hi: { name: 'हिन्दी', text: 'नमस्ते, मैं सहायक हूँ। ATM पर मैं आपकी क्या मदद करूँ?' },
+      bn: { name: 'বাংলা', text: 'নমস্কার, আমি সহায়ক। ATM-এ আমি আপনাকে কীভাবে সাহায্য করতে পারি?' },
+    };
+
+    function esc(v) {
+      return String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+    }
+
+    async function render() {
+      const voices = await waitForVoices(1500);
+      const tests = document.getElementById('tests');
+      tests.innerHTML = '';
+      for (const [code, sample] of Object.entries(SAMPLES)) {
+        const voice = pickVoice(code);
+        const box = document.createElement('div');
+        box.className = 'v-test';
+        box.innerHTML = `
+          <strong>${esc(sample.name)} (${esc(SPEECH_LANG[code])})</strong>
+          <span class="v-state ${voice ? 'ok' : 'missing'}">${
+            voice ? `Phone voice: ${esc(voice.name)} (${esc(normLang(voice.lang))})` : 'No phone voice: the app will use the cloud voice'
+          }</span>
+          <button type="button">Test ${esc(sample.name)}</button>`;
+        box.querySelector('button').addEventListener('click', async () => {
+          unlockSpeech();
+          try {
+            await speak(sample.text, code);
+          } catch (err) {
+            box.querySelector('.v-state').textContent = `Could not speak: ${err.message || err}`;
+          }
+        });
+        tests.appendChild(box);
+      }
+
+      const wanted = Object.values(SPEECH_LANG).map((l) => l.toLowerCase());
+      const rows = voices
+        .map((v) => ({ v, lang: normLang(v.lang) }))
+        .sort((a, b) => {
+          const am = wanted.includes(a.lang.toLowerCase()) ? 0 : 1;
+          const bm = wanted.includes(b.lang.toLowerCase()) ? 0 : 1;
+          return am - bm || a.lang.localeCompare(b.lang);
+        })
+        .map(({ v, lang }) => `<tr class="${wanted.includes(lang.toLowerCase()) ? 'match' : ''}"><td>${esc(lang)}</td><td>${esc(v.name)}${v.default ? ' (default)' : ''}</td><td>${v.localService ? 'on the phone' : 'network'}</td></tr>`)
+        .join('');
+      document.getElementById('voiceRows').innerHTML = rows || '<tr><td colspan="3">This browser reports no voices.</td></tr>';
+    }
+
+    render();
+    if ('speechSynthesis' in window) speechSynthesis.addEventListener('voiceschanged', render);
+  </script>
+</body>
+</html>

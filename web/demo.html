@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B1B3F">
+  <meta name="robots" content="noindex">
+  <title>Sahayak demo · everything in one place</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="hub-page">
+  <header class="hub-top">
+    <div class="hub-top-inner">
+      <div class="brand">
+        <img class="brand-icon" src="/icon.svg" alt="">
+        <div>
+          <h1 class="brand-name">Sahayak demo</h1>
+          <p class="brand-bank">Navodaya Bank · voice help at the ATM</p>
+        </div>
+      </div>
+      <p class="hub-lead">Everything you need to try the prototype is on this page: the phone app, the bank's staff console, a mock ATM screen to point the camera at, and the demo mPIN.</p>
+    </div>
+  </header>
+
+  <main class="hub-main">
+    <section class="hub-card wide hub-app">
+      <div class="hub-body">
+        <p class="hub-tag">On the phone</p>
+        <h2>Phone app</h2>
+        <p>The customer's side. Open it in Chrome on an Android phone: scan the code, or use the link. Allow the camera and the microphone when it asks.</p>
+        <a class="hub-link" id="appLink" href="/" target="_blank" rel="noopener"></a>
+        <div class="hub-actions">
+          <a class="hub-btn primary" href="/" target="_blank" rel="noopener">Open the app</a>
+          <button type="button" class="hub-btn" data-copy="app">Copy link</button>
+        </div>
+      </div>
+      <img class="hub-qr" src="/api/qr.png" alt="QR code that opens the phone app" width="168" height="168" onerror="this.hidden = true">
+    </section>
+
+    <section class="hub-card">
+      <p class="hub-tag">On the laptop</p>
+      <h2>Staff console</h2>
+      <p>The bank's side. Tickets filed by Sahayak arrive here with the ATM photo, and staff send updates back to the customer.</p>
+      <a class="hub-link" id="consoleLink" href="/console.html" target="_blank" rel="noopener"></a>
+      <div class="hub-key" id="keyKnown" hidden>
+        <span class="hub-key-label">Console key</span>
+        <code id="keyValue"></code>
+        <button type="button" class="hub-btn small" id="keyShow">Show</button>
+        <button type="button" class="hub-btn small" data-copy="key">Copy</button>
+        <span class="hub-key-state" id="keyState"></span>
+      </div>
+      <form class="hub-key" id="keyForm" hidden>
+        <label class="hub-key-label" for="keyInput" id="keyFormLabel">Console key</label>
+        <input id="keyInput" type="text" autocomplete="off" placeholder="Paste the key here" required>
+        <button type="submit" class="hub-btn small">Save</button>
+      </form>
+      <div class="hub-actions">
+        <a class="hub-btn primary" id="consoleOpen" href="/console.html" target="_blank" rel="noopener">Open the console</a>
+      </div>
+    </section>
+
+    <section class="hub-card">
+      <p class="hub-tag">On the laptop</p>
+      <h2>Mock ATM screen</h2>
+      <p>Stands in for a real ATM. Open it full screen and point the phone's camera at it. Pick the error it shows here, or with the buttons on the page itself.</p>
+      <div class="hub-chips" id="atmLinks"></div>
+      <p>Photos of real ATM screens. When a screen names its bank, Sahayak shows that bank instead of Navodaya Bank.</p>
+      <div class="hub-chips" id="atmPhotos"></div>
+      <a class="hub-link" id="atmLink" href="/atm.html" target="_blank" rel="noopener"></a>
+    </section>
+
+    <section class="hub-card">
+      <p class="hub-tag">On the secure keypad</p>
+      <h2>Demo mPIN</h2>
+      <p class="hub-pin">2580</p>
+      <p>Type it when Sahayak opens the green keypad to block a card or set a PIN. After that, choose any new 4-digit ATM PIN; easy ones such as 1234 are refused.</p>
+    </section>
+
+    <section class="hub-card">
+      <p class="hub-tag">Good to know</p>
+      <h2>Before each take</h2>
+      <ul class="hub-list">
+        <li>Press <strong>Reset demo</strong> in the console, then the round arrow at the top of the phone app.</li>
+        <li>Type your name on the app's first screen, or leave it empty: Sahayak then asks for it before it files a ticket.</li>
+        <li>Check the phone's Hindi and Bengali voices on the <a href="/voices.html" target="_blank" rel="noopener">voice check page</a>.</li>
+      </ul>
+    </section>
+
+    <section class="hub-card wide">
+      <p class="hub-tag">Lines that work</p>
+      <h2>What to say</h2>
+      <table class="hub-say">
+        <tr>
+          <td class="lang">Hindi</td>
+          <td class="line" lang="hi">मेरा कार्ड ATM में काम नहीं कर रहा, चिप रीड नहीं हो रहा।</td>
+          <td class="then">ATM screen: Card not read. Sahayak asks a couple of yes or no questions, then files a ticket for a new card.</td>
+        </tr>
+        <tr>
+          <td class="lang">Bengali</td>
+          <td class="line" lang="bn">আমার নতুন কার্ডে পিন সেট হয়নি, আর পুরনো কার্ডটা হারিয়ে গেছে।</td>
+          <td class="then">Answer yes. The keypad opens for the mPIN, the lost card is blocked, and you set a PIN for the new card.</td>
+        </tr>
+        <tr>
+          <td class="lang">English</td>
+          <td class="line" lang="en">The ATM took five thousand rupees from my account, but no cash came out.</td>
+          <td class="then">ATM screen: Cash not dispensed. Sahayak explains the 5-day refund rule and files a ticket.</td>
+        </tr>
+      </table>
+    </section>
+  </main>
+
+  <p class="hub-foot">
+    <button type="button" class="hub-btn small" data-copy="page">Copy the link to this page</button>
+    <span>The link carries the console key, so send it only to people who should be able to open the console.</span>
+  </p>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/atm-screens.js"></script>
+  <script>
+    const LS_KEY = 'sahayak.consoleKey'; // the console keeps its key under the same name
+    const $ = (sel) => document.querySelector(sel);
+    const origin = location.origin;
+
+    // The key is never part of this file: it comes from the link (#key=...) or from an earlier visit.
+    // It is kept, taken out of the address bar and shown as dots, so it is not readable on a shared screen.
+    const linkKey = new URLSearchParams(location.hash.slice(1)).get('key');
+    if (linkKey) {
+      localStorage.setItem(LS_KEY, linkKey);
+      history.replaceState(null, '', location.pathname);
+    }
+    let key = localStorage.getItem(LS_KEY) || '';
+    let keyVisible = false;
+
+    let toastTimer = null;
+    function toast(message) {
+      const box = $('#toast');
+      box.textContent = message;
+      box.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.remove('show'), 3000);
+    }
+
+    async function copy(text, what) {
+      try {
+        await navigator.clipboard.writeText(text);
+        toast(`${what} copied`);
+      } catch {
+        if (what === 'Console key') { // show it, so it can be selected by hand
+          keyVisible = true;
+          drawKey();
+        }
+        toast('Could not copy. Select the text and copy it.');
+      }
+    }
+
+    function drawKey() {
+      $('#keyValue').textContent = keyVisible ? key : '•'.repeat(key.length);
+      $('#keyShow').textContent = keyVisible ? 'Hide' : 'Show';
+    }
+
+    function showKey(problem) {
+      $('#keyKnown').hidden = !key;
+      $('#keyForm').hidden = Boolean(key);
+      drawKey();
+      $('#keyState').textContent = '';
+      $('#keyFormLabel').textContent = problem || 'Console key';
+      if (key) checkKey();
+    }
+
+    async function checkKey() {
+      try {
+        const res = await fetch('/api/console/tickets', { headers: { 'X-Console-Key': key } });
+        if (res.status === 401) {
+          key = '';
+          keyVisible = false;
+          localStorage.removeItem(LS_KEY);
+          showKey('That key was not accepted');
+        } else if (res.ok) {
+          $('#keyState').textContent = 'Key works';
+        }
+      } catch {
+        /* offline: leave the key as it is */
+      }
+    }
+
+    // The link itself never carries the key, so hovering over it shows nothing on a shared screen.
+    $('#consoleOpen').addEventListener('click', (e) => {
+      if (!key) return; // plain link: the console asks for the key
+      e.preventDefault();
+      window.open(`/console.html#key=${encodeURIComponent(key)}`, '_blank', 'noopener');
+    });
+
+    $('#keyForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      keyVisible = false;
+      key = $('#keyInput').value.trim();
+      localStorage.setItem(LS_KEY, key);
+      $('#keyInput').value = '';
+      showKey();
+    });
+
+    $('#keyShow').addEventListener('click', () => {
+      keyVisible = !keyVisible;
+      drawKey();
+    });
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-copy]');
+      if (!btn) return;
+      if (btn.dataset.copy === 'app') copy(`${origin}/`, 'App link');
+      if (btn.dataset.copy === 'key') copy(key, 'Console key');
+      if (btn.dataset.copy === 'page') copy(`${origin}/demo.html${key ? `#key=${encodeURIComponent(key)}` : ''}`, 'Page link');
+    });
+
+    $('#appLink').textContent = `${origin}/`;
+    $('#consoleLink').textContent = `${origin}/console.html`;
+    $('#atmLink').textContent = `${origin}/atm.html`;
+    for (const sc of ATM_SCREENS) {
+      const a = document.createElement('a');
+      a.href = `/atm.html?s=${sc.id}`;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = sc.label;
+      $(sc.photo ? '#atmPhotos' : '#atmLinks').append(a);
+    }
+    showKey();
+  </script>
+</body>
+</html>

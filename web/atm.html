@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navodaya Bank ATM (mock screen for the demo)</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #04122e; }
+  body { display: flex; align-items: center; justify-content: center; font-family: "Arial Black", Arial, sans-serif; }
+  body.idle { cursor: none; }
+  .screen { width: min(96vw, 124vh); aspect-ratio: 4 / 3; background: linear-gradient(180deg, #0a3a8c, #072a66);
+            border: 18px solid #1b1f27; border-radius: 18px; box-shadow: 0 0 0 6px #2c313b, 0 30px 80px #000;
+            display: flex; flex-direction: column; justify-content: space-between; padding: 4% 5%; box-sizing: border-box;
+            color: #fff; text-align: center; }
+  .bank { font-size: clamp(14px, 3.2vw, 34px); letter-spacing: .08em; color: #cfe0ff; }
+  .msg { font-size: clamp(28px, 7.4vw, 86px); line-height: 1.15; }
+  .sub { font-size: clamp(18px, 4.2vw, 48px); color: #ffd84d; }
+  .foot { font-size: clamp(12px, 2.4vw, 26px); color: #cfe0ff; }
+  .photo { width: 100vw; height: 100vh; object-fit: contain; background: #000; } /* a photo of a real ATM screen */
+  [hidden] { display: none !important; }
+
+  /* Screen picker. It shows on load and when the mouse moves or the page is tapped, then hides,
+     so the phone's camera never reads its labels as part of the ATM screen. */
+  .bar { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); width: max-content; max-width: 96vw;
+         box-sizing: border-box; display: grid; gap: 8px; padding: 12px 14px; border-radius: 16px;
+         background: rgba(6, 12, 28, .94); box-shadow: 0 0 0 1px #2c3b5e, 0 12px 34px rgba(0, 0, 0, .6);
+         font: 600 14px/1.2 Arial, sans-serif; color: #cfe0ff; }
+  body.idle .bar { visibility: hidden; } /* no fade: it must be gone at once */
+  .bar .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .bar .group { flex: 0 0 104px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #8ea3cf; }
+  .bar button { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 12px; border: 1px solid #3a4b73;
+                border-radius: 10px; background: #12203f; color: #e6eeff; font: inherit; cursor: pointer; }
+  .bar button:hover { background: #1b2f5a; }
+  .bar button[aria-pressed="true"] { background: #fff; border-color: #fff; color: #072a66; }
+  .bar kbd { font: 700 11px/1 Arial, sans-serif; padding: 3px 5px; border-radius: 5px; background: rgba(127, 150, 200, .28); }
+  .bar p { margin: 2px 0 0; text-align: center; font-weight: 400; font-size: 12px; color: #8ea3cf; }
+</style>
+</head>
+<body>
+<div class="screen" id="screen">
+  <div class="bank">NAVODAYA BANK ATM</div>
+  <div class="msg" id="msg"></div>
+  <div class="sub" id="sub"></div>
+  <div class="foot" id="foot"></div>
+</div>
+<img class="photo" id="photo" alt="" hidden>
+<div class="bar" id="bar"></div>
+<script src="/atm-screens.js"></script>
+<script>
+  const bar = document.getElementById("bar");
+  let current = 0;
+
+  function show(index) {
+    current = index;
+    const sc = ATM_SCREENS[index];
+    document.getElementById("screen").hidden = Boolean(sc.photo);
+    document.getElementById("photo").hidden = !sc.photo;
+    if (sc.photo) {
+      document.getElementById("photo").src = sc.photo;
+    } else {
+      ["msg", "sub", "foot"].forEach((id, i) => { document.getElementById(id).textContent = sc.lines[i]; });
+    }
+    bar.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", String(i === index)));
+    history.replaceState(null, "", `?s=${sc.id}`);
+  }
+
+  // Two rows of buttons: the drawn screens, then the photos of real ATMs. Keys 1-9 and 0 pick the first ten.
+  const rows = { drawn: ["Mock screens"], photo: ["Real ATM photos"] };
+  ATM_SCREENS.forEach((sc, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    if (i < 10) b.innerHTML = `<kbd>${(i + 1) % 10}</kbd>`;
+    b.append(sc.label);
+    b.addEventListener("click", () => show(i));
+    rows[sc.photo ? "photo" : "drawn"].push(b);
+  });
+  for (const [title, ...buttons] of Object.values(rows)) {
+    const row = document.createElement("div");
+    row.className = "row";
+    const group = document.createElement("span");
+    group.className = "group";
+    group.textContent = title;
+    row.append(group, ...buttons);
+    bar.append(row);
+  }
+  const hint = document.createElement("p");
+  hint.textContent = "These buttons hide after 3 seconds so the phone camera does not read them. "
+    + "Move the mouse or tap to bring them back. The number keys and the arrow keys also switch the screen.";
+  bar.append(hint);
+
+  // Show the picker while the mouse or keyboard is in use. It hides 3 seconds after the last movement,
+  // even with the mouse resting on it, so it is always gone by the time the phone is pointed at the screen.
+  let timer;
+  function wake() {
+    document.body.classList.remove("idle");
+    clearTimeout(timer);
+    timer = setTimeout(() => document.body.classList.add("idle"), 3000);
+  }
+  ["mousemove", "pointerdown", "keydown"].forEach((ev) => addEventListener(ev, wake));
+  addEventListener("keydown", (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return; // browser shortcuts such as Cmd+0 are not for this page
+    const n = ATM_SCREENS.length;
+    if (/^[0-9]$/.test(e.key)) show((Number(e.key) + 9) % 10);
+    else if (e.key === "ArrowRight") show((current + 1) % n);
+    else if (e.key === "ArrowLeft") show((current + n - 1) % n);
+  });
+
+  const wanted = new URLSearchParams(location.search).get("s");
+  show(Math.max(0, ATM_SCREENS.findIndex((sc) => sc.id === wanted)));
+  wake();
+</script>
+</body>
+</html>

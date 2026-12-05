@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B1B3F">
+  <title>Staff console · Navodaya Bank</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/console.js"></script>
+</head>
+<body class="console-page">
+  <header class="c-top">
+    <div class="c-brand">
+      <img src="/icon.svg" alt="">
+      <div>
+        <strong>Navodaya Bank · Staff console</strong>
+        <span>Tickets escalated by Sahayak</span>
+      </div>
+    </div>
+    <div class="c-actions">
+      <button type="button" class="c-btn primary" id="followupBtn">Run follow-up now</button>
+      <button type="button" class="c-btn danger" id="resetBtn">Reset demo</button>
+      <button type="button" class="c-btn" id="keyBtn">Change key</button>
+    </div>
+  </header>
+
+  <main class="c-main">
+    <section>
+      <div class="c-list-head">
+        <h2>Tickets</h2>
+        <span id="listUpdated"></span>
+      </div>
+      <div class="c-list" id="ticketList">
+        <p class="c-empty">Loading tickets…</p>
+      </div>
+    </section>
+    <section class="c-detail empty" id="detail">
+      <p>Select a ticket to see the customer's case.</p>
+    </section>
+  </main>
+
+  <div class="key-gate" id="keyGate" hidden>
+    <form class="key-form" id="keyForm">
+      <h2>Staff console key</h2>
+      <p>Enter the console key to see escalated tickets.</p>
+      <input id="keyInput" type="password" autocomplete="off" required>
+      <button type="submit">Open console</button>
+    </form>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

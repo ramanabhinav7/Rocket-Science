@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B1B3F">
+  <title>Sahayak · Navodaya Bank</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body class="app-page">
+
+  <!-- Welcome -->
+  <section id="welcome" class="welcome">
+    <div class="welcome-inner">
+      <div class="brand">
+        <img class="brand-icon" src="/icon.svg" alt="">
+        <div>
+          <h1 class="brand-name">Sahayak</h1>
+          <p class="brand-bank">Navodaya Bank</p>
+        </div>
+      </div>
+      <p class="tagline" data-i18n="tagline"></p>
+
+      <div class="lang-block">
+        <p class="lang-label" data-i18n="chooseLanguage"></p>
+        <div class="lang-chips" role="radiogroup">
+          <button type="button" class="lang-chip" data-lang="en" role="radio" lang="en">English</button>
+          <button type="button" class="lang-chip" data-lang="hi" role="radio" lang="hi">हिन्दी</button>
+          <button type="button" class="lang-chip" data-lang="bn" role="radio" lang="bn">বাংলা</button>
+        </div>
+      </div>
+
+      <label class="name-block">
+        <span class="lang-label" data-i18n="yourName"></span>
+        <input id="nameInput" class="name-input" type="text" maxlength="60" autocomplete="name" autocapitalize="words" enterkeyhint="done" data-i18n-placeholder="namePlaceholder">
+      </label>
+
+      <button type="button" id="startBtn" class="start-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"/></svg>
+        <span data-i18n="start"></span>
+      </button>
+
+      <p class="trust">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.6 8 11 4.6-1.4 8-6 8-11V5l-8-3Zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9 1.4 1.4-6.3 6.3Z"/></svg>
+        <span data-i18n="trust"></span>
+      </p>
+    </div>
+    <p class="powered"><span class="spark" aria-hidden="true">✦</span> <span data-i18n="powered"></span></p>
+  </section>
+
+  <!-- Conversation -->
+  <section id="main" class="main" hidden>
+    <header class="topbar">
+      <img class="topbar-icon" src="/icon.svg" alt="">
+      <div class="topbar-text">
+        <strong>Sahayak</strong>
+        <span id="customerLine">Navodaya Bank</span>
+      </div>
+      <button type="button" id="langBtn" class="topbar-lang" data-i18n-aria="changeLanguage"></button>
+      <button type="button" id="restartBtn" class="icon-btn" data-i18n-aria="restart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7Z"/></svg>
+      </button>
+    </header>
+
+    <div class="camera" id="camera">
+      <video id="video" autoplay muted playsinline></video>
+      <div class="cam-guide" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <p class="cam-hint" data-i18n="pointHint"></p>
+      <div class="cam-off" id="camOff" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.3 2 2 3.3 4.7 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14l2.7 2.7L22 21.4 3.3 2ZM22 8a2 2 0 0 0-2-2h-3.2L15 4H9l-.6.6L22 14.2V8Z"/></svg>
+        <span data-i18n="cameraDenied"></span>
+      </div>
+      <div class="rec-badge" id="recBadge" hidden>
+        <span class="rec-dot"></span>
+        <span id="recTime">0:00</span>
+        <span class="rec-sep">·</span>
+        <span id="recFrames"></span>
+      </div>
+      <button type="button" id="flipBtn" class="flip-btn" data-i18n-aria="flipCamera">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 5h-3.2L15 3H9L7.2 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm-8 13a5 5 0 0 1-4.9-4H5l3-3 3 3H9.1A3 3 0 0 0 15 13h2a5 5 0 0 1-5 5Zm4-6-3-3h1.9A3 3 0 0 0 9 11H7a5 5 0 0 1 9.9-1H19l-3 3Z"/></svg>
+      </button>
+    </div>
+
+    <div class="thread" id="thread" aria-live="polite"></div>
+
+    <div class="dock">
+      <div class="quick" id="quick" hidden>
+        <button type="button" class="quick-yes" id="yesBtn"></button>
+        <button type="button" class="quick-no" id="noBtn"></button>
+      </div>
+      <button type="button" id="micBtn" class="mic" data-i18n-aria="tapToSpeak">
+        <svg class="mic-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"/></svg>
+        <span class="stop-icon" aria-hidden="true"></span>
+        <span class="busy-ring" aria-hidden="true"></span>
+      </button>
+      <p class="mic-label" id="micLabel"></p>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
