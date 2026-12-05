@@ -563,7 +563,7 @@ One page with everything needed to try the prototype: the app link with a QR cod
 
 ## 13. Deployment (`deploy.sh`)
 
-One script deploys everything. It:
+One script deploys everything. The project and region default to `sahayankjsm` and `asia-south1`; set `PROJECT` and `REGION` in the environment to deploy elsewhere ([SETUP.md](SETUP.md) walks through a new project). It:
 
 1. reads the settings that must stay private from a git-ignored `.env.deploy`: `GMAIL_USER`, `GMAIL_APP_PASSWORD`, `BANK_INBOX`, `CUSTOMER_EMAIL`, `CONSOLE_KEY`, `JOB_TOKEN` and the three `VAPID_` values. The script stops if one of them is not set;
 2. writes them, together with `STORE=firestore`, the project, the region and `FOLLOWUP_DEMO_MINUTES=1`, to a temporary env file that only the owner can read (mode 600) and that is deleted when the script ends;

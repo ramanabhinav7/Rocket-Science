@@ -6,6 +6,7 @@ Sahayak helps a bank customer who is stuck at an ATM. They open a link on their 
 
 If Sahayak cannot fix the problem, it files a bilingual ticket with the ATM photo for bank staff. The ticket is in the customer's own name: Sahayak asks for it by voice, or the customer types it on the first screen. A scheduled follow-up agent then tells the customer about every update, in the app, by push notification and by email. Bank actions such as blocking a card or setting a PIN go through a secure keypad whose digits never reach the AI. The app also shows the bank whose ATM the camera is looking at, when the screen names it.
 
+- **Setup guide:** [docs/SETUP.md](docs/SETUP.md), to run it locally, deploy it to your own Google Cloud project, and run the demo.
 - Design: [docs/HLD.md](docs/HLD.md). Build spec: [docs/LLD.md](docs/LLD.md).
 - For AI coding agents working in this repository: [AGENTS.md](AGENTS.md).
 - Stack: FastAPI on Cloud Run (asia-south1), Gemini on Vertex AI, Firestore, Cloud Scheduler, RapidOCR (PP-OCRv6), plain HTML and JavaScript.

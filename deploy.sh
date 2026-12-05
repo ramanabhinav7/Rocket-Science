@@ -2,7 +2,7 @@
 # Deploy Sahayak to Cloud Run (LLD section 13). Secrets come from the git-ignored .env.deploy.
 set -euo pipefail
 cd "$(dirname "$0")"
-PROJECT=sahayankjsm; REGION=asia-south1; SERVICE=sahayak
+PROJECT=${PROJECT:-sahayankjsm}; REGION=${REGION:-asia-south1}; SERVICE=sahayak  # override: PROJECT=my-project ./deploy.sh
 SA=sahayak-run@$PROJECT.iam.gserviceaccount.com
 set -a; . ./.env.deploy; set +a
 
