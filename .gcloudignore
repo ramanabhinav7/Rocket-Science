@@ -1,0 +1,14 @@
+.git
+.gitignore
+.venv/
+__pycache__/
+.pytest_cache/
+.env*
+tests/
+scripts/
+docs/
+*.pdf
+*.pptx
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md

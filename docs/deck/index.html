@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sahayak: prototype deck, Team Rocket Science</title>
+<!-- 13 slides of 1600 x 900 px. To export: open this file in Chrome, Print, Save as PDF, margins None, background graphics on. -->
+<style>
+  @font-face { font-family: "Plus Jakarta Sans"; src: url("fonts/PlusJakartaSans-latin.woff2") format("woff2"); font-weight: 200 800; font-display: block; }
+  @page { size: 1600px 900px; margin: 0; }
+  :root {
+    --ink: #0f172a; --body: #475569; --muted: #64748b; --blue: #2f6fde; --blue-soft: #eaf1fe; --card: #f3f6fb;
+    --line: #dfe6f1; --green: #15803d; --green-soft: #ecfdf3; --red: #d93025; --amber: #b45309;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Plus Jakarta Sans", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink);
+         background: #d6dbe6; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  [lang="hi"] { font-family: "Noto Sans Devanagari", "Kohinoor Devanagari", "Plus Jakarta Sans", sans-serif; }
+  p, ul, ol, h1, h2, h3, figure { margin: 0; padding: 0; }
+  ul { list-style: none; }
+  a { color: var(--blue); text-decoration: none; }
+
+  .slide { position: relative; width: 1600px; height: 900px; margin: 24px auto; background: #fff; overflow: hidden;
+           break-after: page; page-break-after: always; }
+  .slide:last-child { break-after: auto; page-break-after: auto; }
+  @media print { body { background: #fff; } .slide { margin: 0; } }
+
+  /* Frame taken from the idea deck */
+  .top { position: absolute; left: 0; top: 0; width: 1600px; height: 95px; display: block; }
+  .bottom { position: absolute; left: 0; bottom: 0; width: 1600px; height: 27.5px; display: block; }
+  .title { position: absolute; left: 70px; right: 70px; top: 124px; font-size: 44px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
+  .sub { position: absolute; left: 70px; right: 70px; top: 182px; font-size: 21px; line-height: 1.35; font-weight: 600; color: var(--blue); }
+  .content { position: absolute; left: 70px; right: 70px; top: 236px; bottom: 54px; }
+  .content.high { top: 200px; }
+  .label { font-family: var(--mono); font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--blue); }
+  .card { background: var(--card); border-radius: 18px; padding: 26px 30px; }
+  b, strong { font-weight: 700; color: var(--ink); }
+  .nw { white-space: nowrap; }
+
+  /* 1 cover */
+  .cover-top { position: absolute; left: 0; top: 0; width: 1600px; height: 470px; display: block; }
+  .cover-body { position: absolute; left: 100px; right: 100px; top: 470px; bottom: 27.5px; display: flex; flex-direction: column; justify-content: center; gap: 20px; }
+  .pill { align-self: flex-start; padding: 7px 16px; border-radius: 999px; background: var(--blue-soft); color: var(--blue);
+          font-family: var(--mono); font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .cover-line { font-size: 31px; line-height: 1.3; color: #1e293b; letter-spacing: -0.01em; }
+  .cover-line b { font-weight: 700; }
+  .cover-line .blue { color: var(--blue); font-weight: 700; }
+  .cover-links { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: baseline; font-size: 19px; color: var(--muted); }
+  .cover-links a { font-weight: 600; margin-right: 26px; }
+
+  /* 2 brief */
+  .brief-text { position: absolute; left: 0; top: 0; width: 1010px; }
+  .kicker { font-size: 25px; font-weight: 700; color: var(--blue); letter-spacing: -0.01em; }
+  .lead { margin-top: 14px; font-size: 23px; line-height: 1.5; color: #1e293b; }
+  .points { margin-top: 28px; display: grid; gap: 21px; }
+  .points li { font-size: 20.5px; line-height: 1.5; color: var(--body); padding-left: 24px; position: relative; }
+  .points li::before { content: ""; position: absolute; left: 0; top: 11px; width: 10px; height: 10px; border-radius: 50%; background: var(--blue); }
+  .context { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 16px; color: var(--muted); }
+
+  /* phone and screen frames */
+  /* No blurred shadows anywhere: some PDF viewers draw them as grey boxes. */
+  .phone { width: 296px; height: 602px; border: 8px solid #0f172a; border-radius: 34px; background: #0f172a; overflow: hidden; }
+  .phone img { display: block; width: 100%; }
+  .phone.big { position: absolute; right: 56px; top: -78px; width: 328px; height: 696px; }
+  .shots { display: flex; gap: 58px; justify-content: center; }
+  .shot { width: 296px; display: flex; flex-direction: column; gap: 10px; }
+  .shot.wide { width: 655px; }
+  .shot-cap { height: 46px; }
+  .shot-cap h3 { font-size: 18px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; }
+  .shot-cap h3 span { font-family: var(--mono); font-size: 14px; color: var(--blue); margin-right: 8px; }
+  .shot-cap p { font-size: 14px; line-height: 1.35; color: var(--muted); margin-top: 3px; white-space: nowrap; }
+  .screen { width: 655px; height: 602px; border: 2px solid #cfd8e6; border-radius: 14px; overflow: hidden; background: #fff; }
+  .screen img { display: block; width: 100%; }
+
+  /* 3 opportunity */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .card h2 { font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
+  .card h2.blue { color: var(--blue); }
+  .card.tint { background: var(--blue-soft); }
+  .card ul { margin-top: 20px; display: grid; gap: 20px; }
+  .card li { font-size: 20.5px; line-height: 1.52; color: var(--body); }
+  .two .card { padding: 32px 34px 36px; }
+  .usp { margin-top: 28px; display: flex; gap: 18px; align-items: center; padding: 28px 32px; border-radius: 18px; background: #0f172a; color: #fff; font-size: 21px; line-height: 1.5; font-weight: 600; }
+  .usp svg { flex: 0 0 30px; width: 30px; height: 30px; color: #6ee7a8; }
+
+  /* 4 features */
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .feature { min-height: 284px; padding: 30px 32px; }
+  .feature svg { width: 38px; height: 38px; color: var(--blue); }
+  .feature.green svg { color: var(--green); }
+  .feature.red svg { color: var(--red); }
+  .feature h2 { margin-top: 16px; font-size: 24px; }
+  .feature p { margin-top: 9px; font-size: 18.5px; line-height: 1.5; color: var(--body); }
+
+  /* 5 flow */
+  .flow { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; padding-top: 6px; }
+  .flow::before { content: ""; position: absolute; left: 12px; right: 12px; top: 17px; border-top: 2px dashed #b8c4d8; }
+  .step { position: relative; }
+  .dot { position: relative; width: 24px; height: 24px; border-radius: 50%; background: var(--blue); border: 4px solid #fff; outline: 1px solid #c5d2e8; }
+  .dot.red { background: var(--red); } .dot.green { background: #1e9e62; } .dot.amber { background: #d97706; }
+  .step .label { display: block; margin-top: 18px; }
+  .step .label.red { color: var(--red); } .step .label.green { color: var(--green); } .step .label.amber { color: var(--amber); }
+  .step h3 { margin-top: 6px; font-size: 21px; font-weight: 700; letter-spacing: -0.01em; }
+  .step p { margin-top: 8px; font-size: 16.5px; line-height: 1.5; color: var(--body); }
+  .example { margin-top: 52px; }
+  .example-row { margin-top: 12px; display: grid; grid-template-columns: 1fr 1.05fr 1.2fr 0.95fr; gap: 16px; }
+  .say { border-radius: 16px; padding: 20px 22px; background: var(--card); }
+  .say.agent { background: var(--blue-soft); }
+  .say .who { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .say .line { margin-top: 8px; font-size: 20px; line-height: 1.45; font-weight: 600; color: var(--ink); }
+  .say .line.mono { font-family: var(--mono); font-size: 15.5px; font-weight: 500; }
+  .say .gloss { margin-top: 6px; font-size: 14.5px; color: var(--muted); }
+
+  /* 8 architecture */
+  .arch { display: grid; grid-template-columns: 1fr 44px 1fr 44px 1fr; row-gap: 0; align-items: stretch; }
+  .box { border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; background: #fff; min-height: 138px; }
+  .box.blue { background: var(--blue-soft); border-color: #c6d8fb; }
+  .box.green { background: var(--green-soft); border-color: #bfe8cf; }
+  .box.green .label { color: var(--green); }
+  .box h3 { margin-top: 5px; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+  .box p { margin-top: 5px; font-size: 16.5px; line-height: 1.45; color: var(--body); }
+  .arrow { display: flex; align-items: center; justify-content: center; color: var(--blue); }
+  .arrow svg { width: 26px; height: 26px; }
+  .between { grid-column: 1 / -1; height: 46px; display: flex; align-items: center; justify-content: center; gap: 8px;
+             font-family: var(--mono); font-size: 13.5px; color: var(--blue); }
+  .between.green { color: var(--green); }
+  .arch-note { margin-top: 26px; text-align: center; font-size: 18.5px; font-weight: 600; color: #1e293b; }
+
+  /* 9 technologies */
+  table.tech { width: 100%; border-collapse: collapse; }
+  table.tech th { text-align: left; padding: 0 16px 12px; border-bottom: 2px solid var(--ink); font-family: var(--mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--blue); }
+  table.tech td { padding: 18px 16px; border-bottom: 1px solid var(--line); font-size: 18px; line-height: 1.4; color: var(--body); vertical-align: top; }
+  table.tech td:first-child { width: 250px; font-weight: 700; color: var(--ink); }
+  table.tech td:nth-child(2) { width: 600px; }
+
+  /* 10 gemini */
+  .four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+  .num { display: inline-block; padding: 5px 10px; border-radius: 8px; background: var(--blue-soft); color: var(--blue); font-family: var(--mono); font-size: 16px; font-weight: 700; }
+  .num.green { background: var(--green-soft); color: var(--green); }
+  .four h3 { margin-top: 16px; font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+  .four p { margin-top: 9px; font-size: 16.5px; line-height: 1.52; color: var(--body); }
+  .route { margin-top: 30px; display: grid; grid-template-columns: 1fr 30px 1.05fr 30px 1.35fr 30px 1.05fr 30px 1fr; align-items: center; }
+  .rbox { border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; background: #fff; }
+  .rbox.blue { background: var(--blue-soft); border-color: #c6d8fb; }
+  .rbox.green { background: var(--green-soft); border-color: #bfe8cf; }
+  .rbox.green .label { color: var(--green); }
+  .rbox .label { font-size: 12px; }
+  .rbox h4 { margin: 4px 0 0; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+  .rbox p { margin-top: 3px; font-size: 14.5px; line-height: 1.4; color: var(--body); }
+  .rsplit { display: grid; gap: 8px; }
+  .rarrow { display: flex; justify-content: center; color: var(--blue); }
+  .rarrow svg { width: 22px; height: 22px; }
+  .codebar { margin-top: 26px; padding: 18px 24px; border-radius: 14px; background: var(--card); font-family: var(--mono); font-size: 16px; line-height: 1.6; color: #1e293b; }
+  .codebar span { color: var(--muted); }
+
+  /* 11 cost */
+  .bars { display: grid; gap: 24px; }
+  .bar-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 19.5px; font-weight: 600; }
+  .bar-head span { font-family: var(--mono); font-size: 16px; font-weight: 600; color: var(--blue); }
+  .track { margin-top: 8px; height: 14px; border-radius: 7px; background: #e8edf5; overflow: hidden; }
+  .fill { height: 100%; border-radius: 7px; background: var(--blue); }
+  .fill.g { background: #1e9e62; } .fill.d { background: #1e293b; } .fill.s { background: #64748b; }
+  .saving { margin-top: 32px; padding: 18px 24px; border-radius: 14px; background: var(--green-soft); color: #14532d; font-size: 18px; line-height: 1.5; font-weight: 600; }
+  .fine { margin-top: 16px; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+
+  /* 12 measured */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+  .stat .big { font-size: 68px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; color: var(--blue); }
+  .stat .big.green { color: #1e9e62; } .stat .big.ink { color: var(--ink); }
+  .stat h3 { margin-top: 12px; font-size: 21px; font-weight: 700; letter-spacing: -0.01em; }
+  .stat p { margin-top: 6px; font-size: 16px; line-height: 1.5; color: var(--body); }
+  .next { margin-top: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-radius: 18px; background: var(--card); padding: 22px 8px; }
+  .next div { padding: 0 24px; }
+  .next div + div { border-left: 1px solid #d5deeb; }
+  .next p { margin-top: 6px; font-size: 19px; font-weight: 600; line-height: 1.4; }
+  .try { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; font-size: 17px; color: var(--muted); }
+  .try a { font-weight: 600; margin-right: 22px; }
+  .legal { position: absolute; left: 0; right: 0; bottom: 0; font-size: 14px; color: var(--muted); }
+
+  .thanks { position: absolute; inset: 0; width: 1600px; height: 900px; display: block; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide">
+  <img class="cover-top" src="img/cover-top.jpg" alt="YourStory presents Build with Google Gemini, Shape What's Next. With support from Google Cloud, powered by H2S.">
+  <div class="cover-body">
+    <p class="pill">Prototype submission</p>
+    <p class="cover-line"><b>Team Name :</b> <span class="blue">Rocket Science</span></p>
+    <p class="cover-line"><b>Team Leader Name :</b> Abhinav Dubey &amp; Indranil Mondal</p>
+    <p class="cover-line"><b>Problem Statement :</b> PS 03 - Customer &amp; Frontline Voice Agents (Sahayak)</p>
+    <p class="cover-links">
+      <span>Working prototype</span> <a href="https://sahayak-cm73ws3mva-el.a.run.app/demo.html">sahayak-cm73ws3mva-el.a.run.app/demo.html</a>
+      <span>Code</span> <a href="https://github.com/ramanabhinav7/Rocket-Science">github.com/ramanabhinav7/Rocket-Science</a>
+    </p>
+  </div>
+  <img class="bottom" src="img/footer.jpg" alt="">
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <img class="top" src="img/header.jpg" alt="YourStory, Build with Google Gemini, with support from Google Cloud, powered by H2S">
+  <h1 class="title">Brief about the prototype:</h1>
+  <div class="content high" style="top: 212px">
+    <div class="brief-text">
+      <p class="kicker">Sahayak: voice help at the ATM, working today</p>
+      <p class="lead">A customer stuck at an ATM opens a web link, points the phone at the ATM screen and says what is wrong in Hindi, Bengali or English. Sahayak answers aloud in the same language.</p>
+      <ul class="points">
+        <li><b>Hears and reads:</b> Gemini 3.5 Flash-Lite understands the spoken clip, and OCR on our server reads the ATM screen.</li>
+        <li><b>Diagnoses, then acts:</b> the agent (Gemini 3.5 Flash for the first diagnosis and the decisions, Flash-Lite for simple follow-ups) asks short yes or no questions, then blocks a lost card or sets a new PIN on a keypad the AI never sees.</li>
+        <li><b>Hands off with context:</b> if it cannot fix the problem, it files a ticket in the customer's name with the ATM photo and summaries in English and their own language.</li>
+        <li><b>Follows up by itself:</b> a scheduled agent tells the customer about every bank update in the app, by push notification and by email.</li>
+      </ul>
+      <p class="context">Context from our idea deck: mobile and electronic banking made up 16.86% of complaints to the RBI Ombudsman in FY25, 49,951 complaints (Business Standard).</p>
+    </div>
+    <figure class="phone big"><img src="img/phone-first-reply.jpg" alt="Phone screenshot: the camera shows the ATM screen, the Hindi transcript, the screen text read by OCR, Sahayak's first question in Hindi and the yes and no buttons"></figure>
+  </div>
+  <img class="bottom" src="img/footer.jpg" alt="">
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <img class="top" src="img/header.jpg" alt="">
+  <h1 class="title">What is different, and how it solves the problem:</h1>
+  <div class="content">
+    <div class="two">
+      <div class="card">
+        <h2 class="blue">How is it different from what exists?</h2>
+        <ul>
+          <li><b>Vs. English-only ATM screens and apps:</b> it speaks Hindi, Bengali and English, and reads the ATM screen for the customer.</li>
+          <li><b>Vs. IVR menus:</b> one conversation finds the cause, blocks the lost card and sets the new card's PIN.</li>
+          <li><b>Vs. chatbots that end at "contact your branch":</b> it files the ticket with the photo and keeps the customer informed until staff close it.</li>
+        </ul>
+      </div>
+      <div class="card tint">
+        <h2>How does it solve the problem?</h2>
+        <ul>
+          <li><b>Help at the machine:</b> an answer in about 4 seconds, in the customer's language, with no helpline number to search for.</li>
+          <li><b>Safety first:</b> for a lost card it offers to block it at once. For a scam it first says never to share an OTP, PIN or CVV, and offers the block if something was shared. It never asks for them itself.</li>
+          <li><b>Rights in plain words:</b> it explains RBI rules such as the 5-day reversal of a failed ATM withdrawal, and only the rules we gave it.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="usp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.6 8 11 4.6-1.4 8-6 8-11V5l-8-3Zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9 1.4 1.4-6.3 6.3Z"/></svg>
+      <span>USP of the prototype: a zero-PIN voice helper. Digits typed on the keypad go straight to the bank module over HTTPS, every bank action needs a single-use grant checked in code, and the AI is only told that the keypad check passed, and for which action and card.</span>
+    </div>
+  </div>
+  <img class="bottom" src="img/footer.jpg" alt="">
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <img class="top" src="img/header.jpg" alt="">
+  <h1 class="title">Features in the working prototype</h1>
+  <div class="content">
+    <div class="features">
+      <div class="card feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"/></svg>
+        <h2>Voice in three languages</h2>
+        <p>Speak Hindi, Bengali, English or a mix. Replies are read aloud by the phone's own voice, with a cloud voice when the phone has none.</p>
+      </div>
+      <div class="card feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 5h-3.2L15 3H9L7.2 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm-8 13a5 5 0 1 1 0-10 5 5 0 0 1 0 10Zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg>
+        <h2>Reads the ATM screen</h2>
+        <p>The phone keeps up to 5 sharp camera frames and OCR on our server reads them. The bank's name comes from the screen too, for example SBI or HDFC Bank.</p>
+      </div>
+      <div class="card feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 18h2v-2h-2v2Zm1-16a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Zm0-14a4 4 0 0 0-4 4h2a2 2 0 1 1 4 0c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5a4 4 0 0 0-4-4Z"/></svg>
+        <h2>Yes or no diagnosis</h2>
+        <p>Short questions the customer answers by tapping or speaking. Playbooks cover card not read, PIN not set, lost card, cash not dispensed and scams.</p>
+      </div>
+      <div class="card feature green">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 0 1 6 0v3H9Z"/></svg>
+        <h2>Secure keypad, zero PIN</h2>
+        <p>Blocks a lost card and sets a new card's PIN. Typed digits go only to the bank module and are stored as hashes. The AI never sees them.</p>
+      </div>
+      <div class="card feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 10V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v4a2 2 0 0 1 0 4v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 1 0-4Zm-9 7.5h-2v-2h2v2Zm0-4.5h-2v-2h2v2Zm0-4.5h-2v-2h2v2Z"/></svg>
+        <h2>Ticket and staff console</h2>
+        <p>Sahayak asks the customer's name, then files a ticket with the ATM photo, the transcript, the mood and summaries in English and the customer's language.</p>
+      </div>
+      <div class="card feature red">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2Zm6-6V11a6 6 0 0 0-5-5.9V4a1 1 0 0 0-2 0v1.1A6 6 0 0 0 6 11v5l-2 2v1h16v-1l-2-2Z"/></svg>
+        <h2>Follow-up agent</h2>
+        <p>Runs every minute on Cloud Scheduler, reads the bank's console updates and the email replies sent from the bank's inbox, and tells the customer in their language: in the app, by push and by email.</p>
+      </div>
+    </div>
+  </div>
+  <img class="bottom" src="img/footer.jpg" alt="">
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <img class="top" src="img/header.jpg" alt="">
+  <h1 class="title">Process flow, as built</h1>
+  <p class="sub">One spoken turn takes about 4 seconds. Steps 1 to 4 repeat until the problem is fixed or handed to staff.</p>
+  <div class="content" style="top: 262px">
+    <div class="flow">
+      <div class="step"><div class="dot"></div><span class="label">Step 01</span><h3>Speak and show</h3><p>The customer taps the mic, points the camera at the ATM and speaks. The phone keeps up to 5 sharp frames.</p></div>
+      <div class="step"><div class="dot"></div><span class="label">Step 02</span><h3>Read and hear</h3><p>In parallel: OCR reads the screen on our server, and Gemini 3.5 Flash-Lite returns transcript, language, category and mood.</p></div>
+      <div class="step"><div class="dot amber"></div><span class="label amber">Step 03</span><h3>Decide</h3><p>The agent, on Gemini 3.5 Flash or on Flash-Lite for a simple follow-up, follows the playbook for the problem and calls tools through function calling.</p></div>
+      <div class="step"><div class="dot"></div><span class="label">Step 04</span><h3>Reply aloud</h3><p>The reply comes back as text in the customer's language and the phone reads it out, with Yes and No buttons.</p></div>
+      <div class="step"><div class="dot red"></div><span class="label red">Step 05</span><h3>Act or hand off</h3><p>Block the card or set a PIN on the secure keypad, or file a ticket with the ATM photo for bank staff.</p></div>
+      <div class="step"><div class="dot green"></div><span class="label green">Step 06</span><h3>Follow up</h3><p>A scheduled agent picks up each bank update and tells the customer in the app, by push and by email.</p></div>
+    </div>
+    <div class="example">
+      <span class="label">From a real run on 6 Dec 2026 (Hindi, card not read)</span>
+      <div class="example-row">
+        <div class="say"><p class="who">Customer says</p><p class="line" lang="hi">मेरा कार्ड एटीएम में काम नहीं कर रहा है</p><p class="gloss">My card is not working in the ATM</p></div>
+        <div class="say"><p class="who">Screen read by OCR</p><p class="line mono">UNABLE TO READ CARD | PLEASE CONTACT YOUR BANK</p><p class="gloss">Shown in the app and given to the agent</p></div>
+        <div class="say agent"><p class="who">Sahayak asks, two answers later</p><p class="line" lang="hi">कृपया अपना नाम बताएं।</p><p class="gloss">Please tell me your name.</p></div>
+        <div class="say agent"><p class="who">Sahayak files the ticket</p><p class="line" lang="hi">आपका टिकट नंबर TKT-1042 है।</p><p class="gloss">Your ticket number is TKT-1042.</p></div>
+      </div>
+    </div>
+  </div>
+  <img class="bottom" src="img/footer.jpg" alt="">
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <img class="top" src="img/header.jpg" alt="">
+  <h1 class="title">Screens of the working prototype: the phone app</h1>
+  <div class="content" style="top: 190px; bottom: 30px">
+    <div class="shots">
+      <figure class="shot">
+        <figcaption class="shot-cap"><h3><span>01</span>Speak and show the screen</h3><p>Transcript, screen text, first question</p></figcaption>
+        <div class="phone"><img src="img/phone-first-reply.jpg" alt="Hindi transcript, two camera frames, the screen text read by OCR, and Sahayak's first yes or no question"></div>
+      </figure>
+      <figure class="shot">
+        <figcaption class="shot-cap"><h3><span>02</span>Diagnosis, then the name</h3><p>Then it asks for the customer's name</p></figcaption>
+        <div class="phone"><img src="img/phone-name-question.jpg" alt="Second question answered yes, then Sahayak asks for the customer's name in Hindi"></div>
+      </figure>
+      <figure class="shot">
+        <figcaption class="shot-cap"><h3><span>03</span>Ticket filed</h3><p>In the name the customer said</p></figcaption>
+        <div class="phone"><img src="img/phone-ticket.jpg" alt="Sahayak confirms the complaint in Hindi and shows ticket TKT-1042; the top bar shows the customer's name"></div>
+      </figure>
+      <figure class="shot">
+        <figcaption class="shot-cap"><h3><span>04</span>Update from the bank</h3><p>The follow-up agent's message, in Hindi</p></figcaption>
+        <div class="phone"><img src="img/phone-update.jpg" alt="A staff update arrives in the app in Hindi under the ticket card"></div>
+      </figure>
+    </div>
+  </div>
+  <img class="bottom" src="img/footer.jpg" alt="">
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <img class="top" src="img/header.jpg" alt="">
+  <h1 class="title">Screens of the working prototype: staff and safety</h1>
+  <div class="content" style="top: 190px; bottom: 30px">
+    <div class="shots" style="gap: 64px">
+      <figure class="shot wide">
+        <figcaption class="shot-cap"><h3><span>05</span>Staff console</h3><p>The ticket: next automated check, both summaries, what was said, screen text, photos</p></figcaption>
+        <div class="screen"><img src="img/console-ticket.jpg" alt="Staff console showing ticket TKT-1042 for Ramesh Kumar: next automated check, English and Hindi summaries, what the customer said, the ATM screen text and two photos"></div>
+      </figure>
+      <figure class="shot">
+        <figcaption class="shot-cap"><h3><span>06</span>Secure keypad</h3><p>The mPIN goes only to the bank module</p></figcaption>
+        <div class="phone"><img src="img/phone-keypad.jpg" alt="Green secure keypad in Bengali asking for the mPIN, with a note that digits go straight to the bank"></div>
+      </figure>
+      <figure class="shot">
+        <figcaption class="shot-cap"><h3><span>07</span>Bank read from the screen</h3><p>From a photo of a real ATM screen</p></figcaption>
+        <div class="phone"><img src="img/phone-bank-from-screen.jpg" alt="The app's top bar shows HDFC Bank, read from a photo of a real ATM screen"></div>
+      </figure>
+    </div>
+  </div>
+  <img class="bottom" src="img/footer.jpg" alt="">
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <img class="top" src="img/header.jpg" alt="">
+  <h1 class="title">Architecture, as built</h1>
+  <div class="content high" style="top: 204px">
+    <div class="arch">
+      <div class="box"><span class="label">Voice path · phone</span><h3>Web app, camera and mic</h3><p>No install. Picks sharp frames, records one answer, and reads the reply with the phone's voice.</p></div>
+      <div class="arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg></div>
+      <div class="box"><span class="label">Cloud Run · turn API</span><h3>FastAPI, one service</h3><p>Runs OCR (PP-OCRv6 small) and triage in parallel, then the agent. Returns text, an action and timings.</p></div>
+      <div class="arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg></div>
+      <div class="box blue"><span class="label">Vertex AI · asia-south1</span><h3>Gemini 3.5 Flash-Lite and Flash</h3><p>Flash-Lite hears the clip. Flash, or Flash-Lite for simple turns, runs the agent with function calling.</p></div>
+
+      <div class="between"><span>tool calls: request_verification · block_card · start_pin_setup · create_ticket</span></div>
+
+      <div class="box green"><span class="label">Secure path · bypasses AI</span><h3>Keypad for mPIN and PIN</h3><p>Digits are posted over HTTPS straight to the bank module. They never enter a prompt or a log.</p></div>
+      <div class="arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg></div>
+      <div class="box"><span class="label">Cloud Run · bank module (mock)</span><h3>Grants, cards, tickets</h3><p>bcrypt hashes. A grant covers the listed action and card, once, for 2 minutes. Tickets keep the ATM photo.</p></div>
+      <div class="arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg></div>
+      <div class="box"><span class="label">Human in the loop</span><h3>Staff console and bank email</h3><p>Staff read the ticket, then approve, resolve or reject it in the console, or by replying to the ticket email from the bank's inbox.</p></div>
+
+      <div class="between green"><span>ticket updates and bank replies</span></div>
+
+      <div class="box"><span class="label">Cloud Scheduler</span><h3>Follow-up agent, every minute</h3><p>Reads replies from the bank's inbox over IMAP and console updates, and writes the update with <span class="nw">Flash-Lite</span>.</p></div>
+      <div class="arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg></div>
+      <div class="box"><span class="label">Firestore</span><h3>Sessions, tickets, photos</h3><p>Also notifications and the keypad grants. One database, asia-south1.</p></div>
+      <div class="arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg></div>
+      <div class="box"><span class="label">Notifier</span><h3>In app, web push, email</h3><p>The update is spoken in the app and also sent as a push notification and an email.</p></div>
+    </div>
+    <p class="arch-note">Two paths, kept apart: speech and screen text go to Gemini. PIN and mPIN digits go only from the keypad to the bank module.</p>
+  </div>
+  <img class="bottom" src="img/footer.jpg" alt="">
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <img class="top" src="img/header.jpg" alt="">
+  <h1 class="title">Technologies used in the prototype:</h1>
+  <div class="content" style="top: 214px">
+    <table class="tech">
+      <thead><tr><th>Layer</th><th>Technologies</th><th>Role in Sahayak</th></tr></thead>
+      <tbody>
+        <tr><td>Speech and reasoning</td><td>Gemini 3.5 Flash-Lite and Gemini 3.5 Flash on Vertex AI <span class="nw">(asia-south1)</span>, google-genai SDK</td><td>Transcript, language, category and mood from audio; agent with function calling</td></tr>
+        <tr><td>Screen reading</td><td>RapidOCR with PP-OCRv6 small models (10 MB detector, 21 MB recogniser) on ONNX Runtime</td><td>Reads the camera frames on the server CPU; names the bank on the screen</td></tr>
+        <tr><td>Voice out</td><td>The phone's speech synthesis; Cloud Text-to-Speech as fallback</td><td>Replies read aloud in English, Hindi and Bengali</td></tr>
+        <tr><td>Backend</td><td>Python, FastAPI, one Cloud Run service <span class="nw">(asia-south1)</span></td><td>Turn API, bank module, tickets, follow-up job, static web app</td></tr>
+        <tr><td>Data</td><td>Firestore</td><td>Sessions, tickets, ATM photos, notifications, keypad grants</td></tr>
+        <tr><td>Follow-up and updates</td><td>Cloud Scheduler, Web Push (VAPID), Gmail SMTP and IMAP</td><td>Agent run every minute; push and email to the customer; bank replies read from the inbox</td></tr>
+        <tr><td>Web app</td><td>Plain HTML, CSS and JavaScript, no build step and no install</td><td>Camera, mic, secure keypad, staff console, demo page</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <img class="bottom" src="img/footer.jpg" alt="">
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <img class="top" src="img/header.jpg" alt="">
+  <h1 class="title">How does the solution use Gemini, and how is the agent designed to work?</h1>
+  <div class="content" style="top: 262px">
+    <div class="four">
+      <div><span class="num">01</span><h3>Listen first, cheaply</h3><p>Every spoken answer goes to Gemini 3.5 Flash-Lite. It returns JSON against a schema: transcript, language, problem category, yes or no, mood, and a flag when a PIN or OTP was said aloud.</p></div>
+      <div><span class="num">02</span><h3>Route by need</h3><p>Gemini 3.5 Flash takes the first turn of a case, the safety cases (lost card, scam, cash not dispensed), unclear or unusual speech, keypad events, and every turn once two questions have been asked. Flash-Lite answers the simple follow-ups before that.</p></div>
+      <div><span class="num green">03</span><h3>Act through guarded tools</h3><p>Function calling with five tools. Blocking a card or setting a PIN works only with a grant from the secure keypad: the listed action and card, used once, within 2 minutes. Code enforces it, not the prompt.</p></div>
+      <div><span class="num">04</span><h3>Follow up unasked</h3><p>A scheduled agent reads the bank's updates and writes the customer's message in their language on Flash-Lite. If OCR reads almost nothing, the best camera frame goes to Gemini instead.</p></div>
+    </div>
+    <div class="route">
+      <div class="rbox"><span class="label">In</span><h4>One spoken answer</h4><p>Audio clip and camera frames. A tapped Yes or No skips triage.</p></div>
+      <div class="rarrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+      <div class="rbox blue"><span class="label">Triage</span><h4>Gemini 3.5 Flash-Lite</h4><p>Audio in, JSON out. Thinking set to minimal.</p></div>
+      <div class="rarrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+      <div class="rsplit">
+        <div class="rbox blue"><span class="label">First turn, safety, unclear, keypad, after 2 questions</span><h4>Agent on Gemini 3.5 Flash</h4></div>
+        <div class="rbox"><span class="label">Simple follow-up before that</span><h4>Agent on Flash-Lite</h4></div>
+      </div>
+      <div class="rarrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+      <div class="rbox green"><span class="label">Tools</span><h4>Checked in code</h4><p>Bank actions need the keypad grant.</p></div>
+      <div class="rarrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+      <div class="rbox"><span class="label">Out</span><h4>reply_to_user</h4><p>Text in the customer's language, read aloud by the phone.</p></div>
+    </div>
+    <div class="codebar"><span>Agent tools:</span> reply_to_user · create_ticket · request_verification · block_card · start_pin_setup<br><span>Triage output:</span> transcript · language · english_gist · yes_no · category · confidence · sentiment · spoke_secret · needs_reasoning</div>
+  </div>
+  <img class="bottom" src="img/footer.jpg" alt="">
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <img class="top" src="img/header.jpg" alt="">
+  <h1 class="title">Estimated cost per conversation:</h1>
+  <p class="sub">About $0.01 (under Rs 1) for the demo conversation: 4 customer answers, 8 Gemini calls, about 10,000 tokens.</p>
+  <div class="content" style="top: 252px">
+    <div class="bars">
+      <div><div class="bar-head">Agent on Gemini 3.5 Flash, 3 turns (first diagnosis, decision, ticket) <span>$0.0073 / conversation (71%)</span></div><div class="track"><div class="fill" style="width: 71%"></div></div></div>
+      <div><div class="bar-head">Triage on Flash-Lite, 2 spoken answers (speech to JSON) <span>$0.0012 / conversation (11%)</span></div><div class="track"><div class="fill d" style="width: 11%"></div></div></div>
+      <div><div class="bar-head">Agent on Flash-Lite, 1 simple follow-up <span>$0.0006 / conversation (6%)</span></div><div class="track"><div class="fill g" style="width: 6%"></div></div></div>
+      <div><div class="bar-head">Follow-up message written by the scheduled agent <span>$0.0002 / conversation (2%)</span></div><div class="track"><div class="fill s" style="width: 2%"></div></div></div>
+      <div><div class="bar-head">OCR on CPU, Cloud Run, Firestore (allowance) <span>$0.0010 / conversation (10%)</span></div><div class="track"><div class="fill s" style="width: 10%"></div></div></div>
+    </div>
+    <p class="saving">Why it stays low: the phone reads the reply aloud, so there is no audio output to pay for. OCR turns the camera frames into about 100 tokens of text, so no image is sent. Listening and simple follow-ups run on Flash-Lite. Our idea deck estimated $0.038 for a streaming call.</p>
+    <p class="fine">Token counts were measured on 6 Dec 2026 over three runs of the demo conversation (Hindi, card not read, name asked by voice, ticket, one follow-up message): about 3,450 tokens in and 340 out on Flash-Lite, about 5,850 in and 770 out on Flash, thinking included. The prices are an assumption: Gemini Developer API list prices, with the 3.8 Flash price standing in for 3.5 Flash. An estimate, not a bill. A longer conversation of 6 answers works out to about $0.015.</p>
+  </div>
+  <img class="bottom" src="img/footer.jpg" alt="">
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <img class="top" src="img/header.jpg" alt="">
+  <h1 class="title">Measured on the live prototype, and what is next:</h1>
+  <div class="content" style="top: 246px">
+    <div class="stats">
+      <div class="stat"><p class="big">~4 s</p><h3>Spoken turn</h3><p>From the end of speech to the reply: median 3.6 s over six turns on Cloud Run. OCR and triage in parallel take about 2 s, the agent about 2 s.</p></div>
+      <div class="stat"><p class="big">~1 s</p><h3>Tapped yes or no</h3><p>Median 1.1 s over six taps on Cloud Run, because a tap skips the listening step. A turn that files a ticket also emails the bank and takes 5 to 7 s.</p></div>
+      <div class="stat"><p class="big green">3</p><h3>Languages, one link</h3><p>Hindi, Bengali and English in an ordinary phone browser. Nothing to install.</p></div>
+      <div class="stat"><p class="big ink">40</p><h3>Automated tests</h3><p>Including one that checks typed PIN digits are never stored or logged, plus a smoke script in 3 languages.</p></div>
+    </div>
+    <div class="next">
+      <div><span class="label">Next · voice</span><p>Streaming voice with Gemini Live</p></div>
+      <div><span class="label">Next · agent runtime</span><p>ADK with an MCP tool server for the bank tools</p></div>
+      <div><span class="label">Next · disputes</span><p>ATM dispute flow with T+5 tracking</p></div>
+    </div>
+    <p class="try">
+      <span>Try it</span> <a href="https://sahayak-cm73ws3mva-el.a.run.app/demo.html">sahayak-cm73ws3mva-el.a.run.app/demo.html</a>
+      <span>Code</span> <a href="https://github.com/ramanabhinav7/Rocket-Science">github.com/ramanabhinav7/Rocket-Science</a>
+    </p>
+    <p class="legal">All bank data in the prototype is mock data. Navodaya Bank is fictional, and Sahayak is not affiliated with any bank named or shown in this deck.</p>
+  </div>
+  <img class="bottom" src="img/footer.jpg" alt="">
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <img class="thanks" src="img/thanks.jpg" alt="Thank you. Sahayak, Team Rocket Science, Abhinav Dubey and Indranil Mondal.">
+</section>
+
+</body>
+</html>
