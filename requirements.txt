@@ -1,0 +1,15 @@
+fastapi==0.165.2
+uvicorn[standard]==0.55.0
+python-multipart==0.0.34
+google-genai==3.7.0
+google-cloud-firestore==2.34.2
+google-cloud-texttospeech==2.38.0
+rapidocr==3.10.0
+onnxruntime==1.32.0
+opencv-python-headless==5.1.0.95
+pillow==13.0.0
+numpy==2.5.5
+bcrypt==5.1.0
+pywebpush==2.5.0
+pydantic==2.14.4
+httpx==0.29.0
